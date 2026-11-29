@@ -65,7 +65,7 @@ Route::middleware(['auth', 'peran:pustakawan'])->prefix('pustakawan')->group(fun
 
     // 2. Manajemen Siswa
     Route::get('/kelolasiswa', [SiswaController::class, 'index'])->name('pustakawan.siswa.index');
-        Route::get('/kelolasiswa/import', [SiswaController::class, 'importView'])->name('pustakawan.siswa.import');
+    Route::get('/kelolasiswa/import', [SiswaController::class, 'importView'])->name('pustakawan.siswa.import');
     Route::post('/kelolasiswa/import', [SiswaController::class, 'importStore'])->name('pustakawan.siswa.import.store');
     Route::get('/kelolasiswa/{id_siswa}/edit', [SiswaController::class, 'edit'])->name('pustakawan.siswa.edit');
     Route::put('/kelolasiswa/{id_siswa}', [SiswaController::class, 'update'])->name('pustakawan.siswa.update');

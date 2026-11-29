@@ -85,7 +85,7 @@ class SiswaController extends Controller
         $user  = $siswa->user;
 
         if ($user) {
-            $user->delete(); // Data siswa otomatis terhapus karena relasi/cascade atau soft delete
+            $user->delete(); 
         } else {
             $siswa->delete();
         }
@@ -119,11 +119,8 @@ class SiswaController extends Controller
     }
 
 
-    // ==========================================
-    // BAGIAN SISWA (MANDIRI)
-    // ==========================================
 
-    // 1. Tampilkan Form Lengkapi Data (Pertama Kali)
+
     public function create()
     {
         if (Auth::user()->siswa) {
@@ -132,7 +129,6 @@ class SiswaController extends Controller
         return view('siswa.lengkapi_data');
     }
 
-    // 2. Simpan Data Pertama Kali
     public function store(Request $request)
     {
         $request->validate([
@@ -153,7 +149,6 @@ class SiswaController extends Controller
         return redirect()->route('katalog.index')->with('success', 'Data diri berhasil disimpan! Sekarang Anda bisa meminjam buku.');
     }
 
-    // 3. Edit Profil Sendiri (View)
     public function editSaya()
     {
         $user = Auth::user();
@@ -166,7 +161,6 @@ class SiswaController extends Controller
         return view('siswa.profil_saya', compact('siswa'));
     }
 
-    // 4. Update Profil Sendiri (Proses)
     public function updateSaya(Request $request)
     {
         $user = Auth::user();
